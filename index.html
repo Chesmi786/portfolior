@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dudekula Chesmi Meharaj Bi | AI & ML Developer</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #020617;
+      --text-color: #e5e7eb;
+      --muted-text: #94a3b8;
+      --border-color: #1e293b;
+      --accent: #38bdf8;
+    }
+
+    .light-theme {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    header h1 { font-size: 1.2rem; }
+
+    nav a {
+      margin-left: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    #themeToggle {
+      margin-left: 2rem;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 5rem 3rem;
+      gap: 3rem;
+    }
+
+    .hero h2 { font-size: 2.8rem; }
+    .hero span { color: var(--accent); }
+
+    .hero p {
+      margin: 1rem 0 2rem;
+      color: var(--muted-text);
+      max-width: 520px;
+    }
+
+    .buttons a {
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      margin-right: 1rem;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 500;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .buttons a.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .buttons a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-img {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-img::before {
+      content: '';
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: linear-gradient(45deg,#38bdf8,#6366f1,#22d3ee);
+      animation: spin 6s linear infinite;
+    }
+
+    .hero-img img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-bg);
+      padding: 6px;
+      z-index: 1;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0); }
+      to { transform: rotate(360deg); }
+    }
+
+    section { padding: 4rem 3rem; }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 160px;
+      flex: 1;
+    }
+
+    .stat h4 {
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted-text);
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media(max-width:900px) {
+      .hero, .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      nav a { margin-left: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Dudekula Chesmi Meharaj Bi</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#strengths">Strengths</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div data-aos="fade-right">
+    <h2>Hello, I'm <span>Dudekula Chesmi Meharaj Bi</span><br>Web & AI/ML Enthusiast</h2>
+    <p>
+      Computer Science student specializing in Artificial Intelligence, passionate about
+      applying web technologies and Machine Learning to solve real-world problems.
+    </p>
+    <div class="buttons">
+      <a href="#contact">Get in Touch</a>
+      <a href="C:\Users\DELL\OneDrive\Documents\port\DudekulaChesmiMeharajBi_22AT1A3127_Resume.pdf" download class="secondary">Download Resume</a>
+    </div>
+  </div>
+
+  <div class="hero-img" data-aos="fade-left">
+    <img src="C:\Users\DELL\OneDrive\Documents\port\mee.jpeg" alt="Profile Photo"
+         onerror="this.src='https://via.placeholder.com/280'">
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div data-aos="fade-up">
+    <h3>About Me</h3>
+    <p>
+      Computer Science (AI) student passionate about Machine Learning and modern web technologies,
+      focused on building practical and data-driven applications.
+    </p>
+    <div class="stats">
+      <div class="stat"><h4>8.67</h4><p>CGPA</p></div>
+      <div class="stat"><h4>5+</h4><p>Certifications</p></div>
+      <div class="stat"><h4>2</h4><p>ML Projects</p></div>
+    </div>
+  </div>
+
+  <div data-aos="fade-up">
+    <h3>Technical Skills</h3>
+    <ul>
+      <li>Python, C, Java</li>
+      <li>HTML, CSS (Frontend)</li>
+      <li>Machine Learning</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h3 style="text-align:center;margin-bottom:2rem;" data-aos="fade-up">Projects</h3>
+  <div class="projects">
+    <div class="stat" data-aos="zoom-in">
+      <h4>TrafficTelligence</h4>
+      <p>ML-based traffic prediction system optimizing congestion and signal timing.</p>
+    </div>
+    <div class="stat" data-aos="zoom-in">
+      <h4>Smart Food Waste Prediction</h4>
+      <p>Predicts food waste patterns using ML and data visualization.</p>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <h3 style="text-align:center;margin-bottom:2rem;" data-aos="fade-up">Personal Strengths</h3>
+  <div class="stats">
+    <div class="stat">Effective Communication</div>
+    <div class="stat">Quick Learner</div>
+    <div class="stat">Problem Solving</div>
+    <div class="stat">Team Work</div>
+    <div class="stat">Leadership</div>
+    <div class="stat">Active Listening</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>📍 Kurnool, Andhra Pradesh | 📞 +91 9704700472</p>
+  <p>✉️ chesmimeharaj786@gmail.com | LinkedIn: dudekula-chesmi-786</p>
+  <p>© 2026 Dudekula Chesmi Meharaj Bi</p>
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 900, once: true });
+
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light-theme");
+    toggle.textContent = "☀️";
+  }
+
+  toggle.addEventListener("click", () => {
+    body.classList.toggle("light-theme");
+    const isLight = body.classList.contains("light-theme");
+    toggle.textContent = isLight ? "☀️" : "🌙";
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+  });
+</script>
+
+</body>
+</html>
